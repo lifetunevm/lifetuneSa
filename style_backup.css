@@ -1,0 +1,1930 @@
+/* ========== ГЛОБАЛЬНЫЕ СТИЛИ ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0a1a;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Анимированный градиентный фон */
+body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(0, 255, 153, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(88, 101, 242, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 20%, rgba(147, 51, 234, 0.06) 0%, transparent 50%),
+        linear-gradient(135deg, #0a0a1a 0%, #1a1a3a 50%, #0f0f2a 100%);
+    animation: gradientShift 20s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradientShift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(5%, 5%) rotate(120deg); }
+    66% { transform: translate(-5%, 5%) rotate(240deg); }
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(40px, 40px); }
+}
+
+/* Индикатор прогресса чтения */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, #00ff99, #5865f2);
+    z-index: 9999;
+    transition: width 0.1s ease;
+    box-shadow: 0 2px 8px rgba(0, 255, 153, 0.3);
+}
+
+/* Анимированный фоновый код в стиле IDE */
+.matrix-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.25;
+    font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+/* Стили для анимированного кода */
+.code-line {
+    position: absolute;
+    white-space: pre;
+    opacity: 0;
+    animation: codeTyping 8s infinite linear;
+    text-shadow: 0 0 8px currentColor, 0 0 16px currentColor;
+}
+
+.code-line:nth-child(1) { top: 5%; left: 5%; animation-delay: 0s; }
+.code-line:nth-child(2) { top: 15%; left: 15%; animation-delay: 1s; }
+.code-line:nth-child(3) { top: 25%; left: 8%; animation-delay: 2s; }
+.code-line:nth-child(4) { top: 35%; left: 12%; animation-delay: 3s; }
+.code-line:nth-child(5) { top: 45%; left: 6%; animation-delay: 4s; }
+.code-line:nth-child(6) { top: 55%; left: 18%; animation-delay: 5s; }
+.code-line:nth-child(7) { top: 65%; left: 10%; animation-delay: 6s; }
+.code-line:nth-child(8) { top: 75%; left: 14%; animation-delay: 7s; }
+.code-line:nth-child(9) { top: 85%; left: 7%; animation-delay: 8s; }
+.code-line:nth-child(10) { top: 95%; left: 16%; animation-delay: 9s; }
+
+@keyframes codeTyping {
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    10% {
+        opacity: 0.6;
+        transform: translateY(0);
+    }
+    80% {
+        opacity: 0.6;
+        transform: translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* Цвета синтаксиса для кода */
+.keyword { color: #ff6b6b; }
+.string { color: #00ff99; }
+.comment { color: #5865f2; }
+.function { color: #ffd93d; }
+.number { color: #ff8e8e; }
+.operator { color: #a8a8a8; }
+.variable { color: #74c0fc; }
+.class { color: #ffa500; }
+
+/* Плавающие элементы кода */
+.floating-code {
+    position: absolute;
+    font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+    font-size: 0.8rem;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 2;
+    text-shadow: 0 0 12px currentColor, 0 0 24px currentColor;
+    animation: floatCode 12s infinite linear;
+    white-space: pre;
+}
+
+.floating-code:nth-child(2) {
+    top: 20%;
+    left: 8%;
+    animation-delay: -2s;
+    animation-duration: 15s;
+}
+
+.floating-code:nth-child(3) {
+    top: 30%;
+    right: 12%;
+    animation-delay: -4s;
+    animation-duration: 18s;
+}
+
+.floating-code:nth-child(4) {
+    bottom: 25%;
+    left: 15%;
+    animation-delay: -6s;
+    animation-duration: 20s;
+}
+
+@keyframes floatCode {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    80% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Сетка соединений */
+.connection-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.05;
+}
+
+.connection-grid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(90deg, transparent 98%, rgba(0, 255, 153, 0.1) 100%),
+        linear-gradient(0deg, transparent 98%, rgba(0, 255, 153, 0.1) 100%);
+    background-size: 60px 60px;
+    animation: gridMove 25s infinite linear;
+}
+
+/* Анимированные частицы кода */
+.code-particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #00ff99;
+    border-radius: 50%;
+    animation: particleFloat 6s infinite linear;
+    box-shadow: 0 0 8px #00ff99, 0 0 16px #00ff99;
+}
+
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+.particle:nth-child(2) { left: 20%; animation-delay: 1s; }
+.particle:nth-child(3) { left: 30%; animation-delay: 2s; }
+.particle:nth-child(4) { left: 40%; animation-delay: 3s; }
+.particle:nth-child(5) { left: 50%; animation-delay: 4s; }
+.particle:nth-child(6) { left: 60%; animation-delay: 5s; }
+.particle:nth-child(7) { left: 70%; animation-delay: 6s; }
+.particle:nth-child(8) { left: 80%; animation-delay: 7s; }
+.particle:nth-child(9) { left: 90%; animation-delay: 8s; }
+
+@keyframes particleFloat {
+    0% {
+        top: 100vh;
+        opacity: 0;
+        transform: scale(0);
+    }
+    10% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    90% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        top: -10px;
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+
+
+/* Анимация мерцания для кода */
+@keyframes codeBlink {
+    0%, 50% { opacity: 0.3; }
+    51%, 100% { opacity: 0.1; }
+}
+
+.code-line:nth-child(3n) {
+    animation: codeTyping 8s infinite linear, codeBlink 3s infinite;
+}
+
+.code-line:nth-child(3n+1) {
+    animation: codeTyping 8s infinite linear, codeBlink 4s infinite;
+}
+
+.code-line:nth-child(3n+2) {
+    animation: codeTyping 8s infinite linear, codeBlink 5s infinite;
+}
+
+/* Улучшенные тени для текста кода */
+.code-line {
+    text-shadow: 
+        0 0 8px currentColor,
+        0 0 16px currentColor,
+        0 0 24px currentColor;
+}
+
+.floating-code {
+    text-shadow: 
+        0 0 12px currentColor,
+        0 0 24px currentColor,
+        0 0 36px currentColor;
+}
+
+/* Стили для печатающегося кода */
+.typing-effect {
+    text-shadow: 
+        0 0 8px currentColor,
+        0 0 16px currentColor,
+        0 0 24px currentColor;
+}
+
+.typing-effect div {
+    margin-bottom: 2px;
+    white-space: pre;
+}
+
+/* Курсор для печатающегося кода */
+.typing-effect div:last-child::after {
+    content: '|';
+    color: #00ff99;
+    animation: blink 1s infinite;
+    text-shadow: 0 0 8px #00ff99;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Дополнительные эффекты для IDE */
+.creator-header {
+    position: relative;
+    overflow: hidden;
+}
+
+.creator-header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(90deg, transparent 0%, rgba(0, 255, 153, 0.02) 50%, transparent 100%);
+    animation: scanLine 8s infinite linear;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes scanLine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Индикатор прогресса чтения */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, #00ff99, #5865f2);
+    z-index: 9999;
+    transition: width 0.1s ease;
+    box-shadow: 0 2px 8px rgba(0, 255, 153, 0.3);
+}
+body::before, body::after {
+    content: none;
+}
+/* Улучшенные анимации и эффекты */
+@keyframes floatGlow {
+    0% { transform: scale(1) translateY(0) rotate(0deg); opacity: 0.45; }
+    40% { transform: scale(1.08) translateY(30px) rotate(8deg); opacity: 0.55; }
+    60% { transform: scale(0.97) translateY(-20px) rotate(-6deg); opacity: 0.38; }
+    100% { transform: scale(1.04) translateY(10px) rotate(3deg); opacity: 0.45; }
+}
+
+/* Параллакс эффект для фото */
+.creator-photo {
+    width: 400px;
+    height: 440px;
+    border-radius: 16px; /* прямоугольная рамка */
+    overflow: hidden;
+    box-shadow: 0 0 0 8px #00ff99cc, 0 0 40px #00ff9955;
+    border: 4px solid #fff3;
+    margin-bottom: 16px;
+    background: #222;
+    animation: glow 2.5s infinite alternate;
+    transition: box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+/* Внутреннее изображение — показываем больше головы внутри рамки */
+.creator-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* заполняем всю рамку без пустых полей */
+    object-position: center; /* центрируем кадрирование */
+    border-radius: inherit;
+    transform: none;
+    transition: transform 0.3s ease;
+}
+
+.creator-photo:hover {
+    box-shadow: 0 0 0 12px #00ff99cc, 0 0 60px #00ff9977, 0 0 100px #00ff9944;
+}
+
+.creator-photo:hover .creator-photo-img {
+    transform: scale(1.05) rotate(0.6deg);
+}
+
+/* Адаптивные стили для фото на мобильных */
+@media (max-width: 600px) {
+    .creator-photo {
+        border-width: 3px;
+        box-shadow: 0 0 0 6px #00ff99cc, 0 0 30px #00ff9955;
+    }
+    
+    .creator-photo:hover {
+        box-shadow: 0 0 0 8px #00ff99cc, 0 0 40px #00ff9977, 0 0 60px #00ff9944;
+    }
+    .creator-photo:hover .creator-photo-img {
+        transform: scale(0.94) rotate(0.5deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .creator-photo {
+        border-width: 2px;
+        box-shadow: 0 0 0 4px #00ff99cc, 0 0 20px #00ff9955;
+    }
+    
+    .creator-photo:hover {
+        box-shadow: 0 0 0 6px #00ff99cc, 0 0 30px #00ff9977, 0 0 40px #00ff9944;
+    }
+    .creator-photo:hover .creator-photo-img {
+        transform: scale(0.93) rotate(0.4deg);
+    }
+}
+
+@media (max-width: 360px) {
+    .creator-photo {
+        border-width: 2px;
+        box-shadow: 0 0 0 3px #00ff99cc, 0 0 15px #00ff9955;
+    }
+    
+    .creator-photo:hover {
+        box-shadow: 0 0 0 4px #00ff99cc, 0 0 20px #00ff9977, 0 0 30px #00ff9944;
+    }
+    .creator-photo:hover .creator-photo-img {
+        transform: scale(0.92);
+    }
+}
+
+/* Улучшенная анимация свечения */
+@keyframes glow {
+    from { 
+        box-shadow: 0 0 0 8px #00ff99cc, 0 0 40px #00ff9955;
+        filter: brightness(1) contrast(1);
+    }
+    to { 
+        box-shadow: 0 0 0 16px #00ff9955, 0 0 60px #00ff9922, 0 0 80px #00ff9911;
+        filter: brightness(1.1) contrast(1.1);
+    }
+}
+
+/* Интерактивные элементы с градиентными границами */
+.creator-block {
+    background: rgba(20,24,60,0.75);
+    border-radius: 32px;
+    box-shadow: 0 8px 32px #0005, 0 0 0 1px rgba(0, 255, 153, 0.1);
+    padding: 48px 40px 40px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 450px;
+    width: 100%;
+    margin: 0 auto;
+    animation: fadein 1.2s;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.creator-block:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px #0007, 0 0 0 2px rgba(0, 255, 153, 0.2);
+    border: 1px solid rgba(0, 255, 153, 0.3);
+}
+
+/* Адаптивные стили для блока создателя на мобильных */
+@media (max-width: 600px) {
+    .creator-block {
+        backdrop-filter: blur(10px);
+        box-shadow: 0 6px 24px #0005, 0 0 0 1px rgba(0, 255, 153, 0.1);
+    }
+    
+    .creator-block:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 36px #0007, 0 0 0 2px rgba(0, 255, 153, 0.2);
+    }
+}
+
+@media (max-width: 480px) {
+    .creator-block {
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 20px #0005, 0 0 0 1px rgba(0, 255, 153, 0.1);
+    }
+    
+    .creator-block:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px #0007, 0 0 0 2px rgba(0, 255, 153, 0.2);
+    }
+}
+
+@media (max-width: 360px) {
+    .creator-block {
+        backdrop-filter: blur(6px);
+        box-shadow: 0 3px 16px #0005, 0 0 0 1px rgba(0, 255, 153, 0.1);
+    }
+    
+    .creator-block:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 24px #0007, 0 0 0 2px rgba(0, 255, 153, 0.2);
+    }
+}
+
+/* Улучшенный shimmer эффект */
+.creator-block::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(0, 255, 153, 0.08) 50%, transparent 70%);
+    animation: shimmer 4s infinite;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.creator-block:hover::before {
+    opacity: 1;
+}
+
+/* Улучшенные текстовые эффекты */
+.creator-title {
+    font-size: 2.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: #fff;
+    text-shadow: 0 2px 16px #00ff9955;
+    animation: fadein 1.2s;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.creator-title:hover {
+    text-shadow: 0 4px 24px #00ff9977, 0 0 40px #00ff9944;
+    transform: scale(1.02);
+}
+
+.creator-name {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #fff;
+    text-shadow: 0 0 8px #00ff99, 0 0 2px #fff;
+    margin-bottom: 6px;
+    animation: fadein 1.6s 0.2s both;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.creator-name:hover {
+    text-shadow: 0 0 12px #00ff99, 0 0 4px #fff, 0 0 20px #00ff9977;
+    transform: scale(1.05);
+}
+
+/* Адаптивные стили для текста на мобильных */
+@media (max-width: 600px) {
+    .creator-title:hover {
+        transform: scale(1.01);
+        text-shadow: 0 2px 12px #00ff9977, 0 0 20px #00ff9944;
+    }
+    
+    .creator-name:hover {
+        transform: scale(1.02);
+        text-shadow: 0 0 8px #00ff99, 0 0 2px #fff, 0 0 12px #00ff9977;
+    }
+}
+
+@media (max-width: 480px) {
+    .creator-title:hover {
+        transform: scale(1.005);
+        text-shadow: 0 1px 8px #00ff9977, 0 0 12px #00ff9944;
+    }
+    
+    .creator-name:hover {
+        transform: scale(1.01);
+        text-shadow: 0 0 6px #00ff99, 0 0 1px #fff, 0 0 8px #00ff9977;
+    }
+}
+
+@media (max-width: 360px) {
+    .creator-title:hover {
+        transform: none;
+        text-shadow: 0 1px 6px #00ff9977, 0 0 8px #00ff9944;
+    }
+    
+    .creator-name:hover {
+        transform: none;
+        text-shadow: 0 0 4px #00ff99, 0 0 1px #fff, 0 0 6px #00ff9977;
+    }
+}
+
+/* Улучшенные hover эффекты для features */
+.feature {
+    background: #fff1;
+    border-radius: 12px;
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 153, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.feature:hover::before {
+    left: 100%;
+}
+
+.feature:hover {
+    transform: scale(1.02);
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 24px rgba(0, 255, 153, 0.2);
+    border: 1px solid rgba(0, 255, 153, 0.2);
+}
+
+/* Улучшенные скриншоты */
+.screenshot {
+    width: 110px;
+    height: 220px;
+    background: #fff2;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff8;
+    font-size: 1.1rem;
+    flex: 0 0 auto;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.screenshot::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(88, 101, 242, 0.18), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.screenshot:hover::before {
+    opacity: 1;
+}
+
+.screenshot:hover {
+    transform: scale(1.06);
+    box-shadow: 0 16px 40px rgba(88, 101, 242, 0.35);
+    border: 2px solid rgba(88, 101, 242, 0.4);
+}
+
+/* Улучшенная кнопка "Наверх" */
+.scroll-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #5865f2, #00ff99);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(88, 101, 242, 0.3);
+    z-index: 1000;
+    position: relative;
+    overflow: hidden;
+}
+
+.scroll-to-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #00ff99, #5865f2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.scroll-to-top:hover::before {
+    opacity: 1;
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-to-top:hover {
+    transform: translateY(-6px) scale(1.1);
+    box-shadow: 0 12px 40px rgba(88, 101, 242, 0.5);
+}
+
+.scroll-to-top:active {
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* Улучшенные анимации появления */
+@keyframes fadein {
+    from { 
+        opacity: 0; 
+        transform: translateY(-40px) scale(0.95);
+        filter: blur(10px);
+    }
+    to { 
+        opacity: 1; 
+        transform: none;
+        filter: blur(0);
+    }
+}
+
+/* Улучшенный shimmer */
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%) skewX(-15deg);
+    }
+    100% {
+        transform: translateX(200%) skewX(-15deg);
+    }
+}
+
+/* Пульсирующий эффект для важных элементов */
+@keyframes pulse {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.8; 
+        transform: scale(1.05);
+    }
+}
+
+/* Улучшенные медиа-запросы с плавными переходами */
+@media (max-width: 600px) {
+    .creator-photo:hover .creator-photo-img {
+        transform: scale(0.94) rotate(0.5deg);
+    }
+    
+    .creator-block:hover {
+        transform: translateY(-4px);
+    }
+    
+    .feature:hover {
+        transform: scale(1.01);
+    }
+    
+    .screenshot:hover {
+        transform: scale(1.05);
+    }
+}
+
+/* Дополнительные улучшения для мобильных */
+@media (max-width: 480px) {
+    .creator-photo:hover .creator-photo-img {
+        transform: scale(0.93);
+    }
+    
+    .creator-block:hover {
+        transform: translateY(-2px);
+    }
+}
+
+/* Улучшенные переходы для всех интерактивных элементов */
+* {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+}
+
+/* Специальные переходы для анимаций */
+.creator-photo,
+.creator-block,
+.feature,
+.screenshot,
+.scroll-to-top {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Улучшенный фон с градиентными переходами */
+.creator-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(88, 101, 242, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(0, 255, 153, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(255, 107, 107, 0.08) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+    animation: backgroundShift 20s infinite alternate;
+}
+
+@keyframes backgroundShift {
+    0% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+/* Header Section - теперь использует единый фон сайта */
+.header-section {
+    padding: 32px 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 16px 16px 16px;
+}
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo-title {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.logo {
+    width: 56px;
+    height: 56px;
+    background: #fff2;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+.app-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+.telegram {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: #fff;
+    background: #5865f2;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: background 0.2s;
+}
+.telegram:hover {
+    background: #4250c7;
+}
+.desc {
+    margin: 32px 0 16px 0;
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+.features {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.feature {
+    background: #fff1;
+    border-radius: 12px;
+    padding: 16px 24px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.star {
+    color: gold;
+    font-size: 1.3rem;
+}
+.main-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    align-items: flex-start;
+}
+.screenshots {
+    flex: 2;
+    display: flex;
+    gap: 12px;
+    flex-wrap: nowrap;
+    min-width: 220px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #5865f2 #222a;
+    justify-content: center;
+}
+.screenshots::-webkit-scrollbar {
+    height: 8px;
+}
+.screenshots::-webkit-scrollbar-thumb {
+    background: #5865f2;
+    border-radius: 4px;
+}
+.screenshots::-webkit-scrollbar-track {
+    background: #222a;
+}
+.screenshot {
+    width: 110px;
+    height: 220px;
+    background: #fff2;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff8;
+    font-size: 1.1rem;
+    flex: 0 0 auto;
+}
+.qr-block {
+    flex: 1;
+    min-width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+.qr {
+    width: 120px;
+    height: 120px;
+    background: #fff;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #222;
+    font-size: 1.2rem;
+}
+.rustore-btn {
+    margin-top: 8px;
+    background: #0077ff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: background 0.2s;
+}
+.rustore-btn:hover {
+    background: #005fcc;
+}
+.creator-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 100vh;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    box-sizing: border-box;
+    transition: min-height 0.7s cubic-bezier(.4,2,.6,1);
+    background: linear-gradient(180deg, #2a3a8f 0%, #1a1a3a 50%, #0f0f1a 100%), url('data:image/svg+xml;utf8,<svg width="100%25" height="100%25" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 700 Q400 600 800 700 T1600 700 V900 H0 Z" fill="%232a3a8f" fill-opacity="0.15"/><path d="M0 600 Q400 500 800 600 T1600 600 V900 H0 Z" fill="%2300ff99" fill-opacity="0.08"/><path d="M0 800 Q400 850 800 800 T1600 800 V900 H0 Z" fill="%235865f2" fill-opacity="0.10"/></svg>');
+    background-repeat: no-repeat;
+    background-size: cover;
+    box-shadow: 0 8px 48px #0003;
+    overflow: visible !important;
+    position: relative;
+    /* Скрыть скроллбар, но оставить прокрутку */
+    scrollbar-width: none; /* Firefox */
+}
+
+/* Убираем дублирующийся фон, так как теперь единый фон для всего сайта */
+
+/* Убираем дублирующуюся сетку, так как теперь единый фон для всего сайта */
+
+/* Анимированный фоновый код */
+.matrix-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.35;
+}
+
+.floating-code {
+    position: absolute;
+    color: #00ff99;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 1;
+    text-shadow: 0 0 12px #00ff99, 0 0 24px #00ff99;
+    animation: floatCode 8s infinite linear;
+}
+
+.floating-code:nth-child(2) {
+    top: 15%;
+    left: 10%;
+    animation-delay: -2s;
+    animation-duration: 12s;
+}
+
+.floating-code:nth-child(3) {
+    top: 25%;
+    right: 15%;
+    animation-delay: -4s;
+    animation-duration: 10s;
+}
+
+.floating-code:nth-child(4) {
+    bottom: 20%;
+    left: 20%;
+    animation-delay: -6s;
+    animation-duration: 14s;
+}
+
+.connection-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.2;
+}
+
+@keyframes floatCode {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Анимация для сетки соединений */
+.connection-grid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(90deg, transparent 98%, rgba(0, 255, 153, 0.2) 100%),
+        linear-gradient(0deg, transparent 98%, rgba(0, 255, 153, 0.2) 100%);
+    background-size: 50px 50px;
+    animation: gridMove 20s infinite linear;
+}
+
+@keyframes gridMove {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(50px, 50px);
+    }
+}
+.creator-header::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}
+/* --- Кастомный анимированный скроллбар для всего сайта --- */
+/* УДАЛЕНО: body::-webkit-scrollbar, body::-webkit-scrollbar-thumb, body::-webkit-scrollbar-track, @keyframes scrollbar-glow */
+/* Firefox */
+body {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+}
+
+/* --- Scroll Reveal эффект как на reactbits.dev --- */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(10px) scale(0.96);
+  filter: blur(12px);
+  transition:
+    opacity 1.5s cubic-bezier(.22,1,.32,1),
+    transform 1.5s cubic-bezier(.22,1,.32,1),
+    filter 1.2s cubic-bezier(.22,1,.32,1);
+  will-change: opacity, transform, filter;
+  backface-visibility: hidden;
+  contain: layout paint;
+}
+.scroll-reveal.in-view {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+/* Кастомный красивый скроллбар для всей страницы */
+html::-webkit-scrollbar {
+  width: 10px;
+  background: #232a5a;
+}
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(120deg, #5865f2 30%, #00ff99 100%);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px #0004;
+}
+html::-webkit-scrollbar-track {
+  background: #232a5a;
+  border-radius: 8px;
+}
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #5865f2 #232a5a;
+}
+@media (max-width: 700px) {
+    .main-content {
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+    }
+    .screenshots {
+        justify-content: center;
+        width: 100%;
+    }
+    .qr-block {
+        flex: unset;
+        min-width: unset;
+        width: 100%;
+        align-items: center;
+        margin-top: 24px;
+    }
+    .qr {
+        width: 160px;
+        height: 160px;
+        margin-bottom: 18px;
+    }
+    .rustore-btn {
+        width: 90vw;
+        max-width: 340px;
+        font-size: 1.18rem;
+        padding: 16px 0;
+        justify-content: center;
+    }
+}
+@media (max-width: 600px) {
+    .telegram span {
+        display: none;
+    }
+    
+    /* Адаптация карточки создателя для мобильных */
+    .creator-header {
+        min-height: 100vh;
+        height: 100vh;
+        padding: 20px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .creator-block {
+        padding: 20px 16px 16px 16px;
+        max-width: calc(100vw - 48px);
+        width: calc(100vw - 48px);
+        gap: 16px;
+        margin: 0;
+        border-radius: 20px;
+    }
+    
+.creator-photo {
+        width: 160px;
+        height: 160px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+    }
+    
+    .creator-title {
+        font-size: 1.6rem;
+        letter-spacing: 0.8px;
+        margin-bottom: 6px;
+    }
+    
+    .creator-name {
+        font-size: 1.3rem;
+        letter-spacing: 0.8px;
+        margin-bottom: 4px;
+    }
+    
+    .creator-slogan {
+        font-size: 0.95rem;
+        letter-spacing: 0.2px;
+    }
+    
+    /* Адаптация для всех карточек на мобильных */
+    .container {
+        padding: 20px 16px 16px 16px;
+    }
+    
+    .feature {
+        margin: 0 8px;
+        padding: 14px 20px;
+    }
+    
+    .screenshot {
+        margin: 0 4px;
+    }
+    
+    .app-description,
+    .app-updates,
+    .testimonials {
+        margin: 24px 8px 0 8px !important;
+        padding: 20px 18px !important;
+    }
+    
+    .testimonial {
+        margin: 0 4px;
+    }
+}
+
+/* Кнопка "Наверх" */
+.scroll-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #5865f2, #00ff99);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(88, 101, 242, 0.3);
+    z-index: 1000;
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.scroll-to-top:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(88, 101, 242, 0.4);
+    background: linear-gradient(135deg, #4250c7, #00cc7a);
+}
+
+.scroll-to-top:active {
+    transform: translateY(-2px);
+}
+
+/* Улучшенные hover эффекты */
+.screenshot {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.screenshot:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 32px rgba(88, 101, 242, 0.3);
+}
+
+.feature {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feature:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Улучшенная анимация загрузки */
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.loading {
+    animation: pulse 2s infinite;
+}
+
+/* Улучшенные медиа-запросы */
+@media (max-width: 480px) {
+    .scroll-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 48px;
+        height: 48px;
+    }
+    
+    .container {
+        padding: 24px 12px 12px 12px;
+    }
+    
+    .app-title {
+        font-size: 1.8rem;
+    }
+    
+    .logo {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Стили для отзывов */
+.testimonial {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.testimonial:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 255, 153, 0.15);
+}
+
+@media (max-width: 600px) {
+    .testimonials-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+    
+    .testimonial {
+        padding: 16px !important;
+    }
+}
+
+/* Дополнительные медиа-запросы для карточки */
+@media (max-width: 480px) {
+    .creator-header {
+        min-height: 100vh;
+        height: 100vh;
+        padding: 16px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .creator-block {
+        padding: 16px 12px 12px 12px;
+        max-width: calc(100vw - 40px);
+        width: calc(100vw - 40px);
+        gap: 14px;
+        margin: 0;
+        border-radius: 18px;
+    }
+    
+.creator-photo {
+        width: 140px;
+        height: 140px;
+        border-radius: 14px;
+        margin-bottom: 10px;
+    }
+    
+    .creator-title {
+        font-size: 1.4rem;
+        letter-spacing: 0.6px;
+        margin-bottom: 4px;
+    }
+    
+    .creator-name {
+        font-size: 1.2rem;
+        letter-spacing: 0.6px;
+        margin-bottom: 3px;
+    }
+    
+    .creator-slogan {
+        font-size: 0.9rem;
+        letter-spacing: 0.1px;
+    }
+    
+    /* Дополнительные отступы для маленьких экранов */
+    .container {
+        padding: 16px 12px 12px 12px;
+    }
+    
+    .feature {
+        margin: 0 6px;
+        padding: 12px 16px;
+        font-size: 1rem;
+    }
+    
+    .app-description,
+    .app-updates,
+    .testimonials {
+        margin: 20px 6px 0 6px !important;
+        padding: 18px 16px !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .creator-header {
+        min-height: 100vh;
+        height: 100vh;
+        padding: 12px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .creator-block {
+        padding: 12px 8px 8px 8px;
+        max-width: calc(100vw - 32px);
+        width: calc(100vw - 32px);
+        gap: 12px;
+        margin: 0;
+        border-radius: 16px;
+    }
+    
+.creator-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 12px;
+        margin-bottom: 8px;
+    }
+    
+    .creator-title {
+        font-size: 1.2rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 3px;
+    }
+    
+    .creator-name {
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+    }
+    
+    .creator-slogan {
+        font-size: 0.85rem;
+        letter-spacing: 0.1px;
+    }
+    
+    /* Минимальные отступы для очень маленьких экранов */
+    .container {
+        padding: 12px 8px 8px 8px;
+    }
+    
+    .feature {
+        margin: 0 4px;
+        padding: 10px 14px;
+        font-size: 0.95rem;
+    }
+    
+    .app-description,
+    .app-updates,
+    .testimonials {
+        margin: 16px 4px 0 4px !important;
+        padding: 16px 14px !important;
+    }
+}
+
+/* Дополнительные стили для очень маленьких экранов */
+@media (max-width: 320px) {
+    .creator-header {
+        min-height: 100vh;
+        height: 100vh;
+        padding: 10px 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .creator-block {
+        padding: 10px 6px 6px 6px;
+        max-width: calc(100vw - 24px);
+        width: calc(100vw - 24px);
+        gap: 10px;
+        margin: 0;
+        border-radius: 14px;
+    }
+    
+.creator-photo {
+        width: 100px;
+        height: 100px;
+        border-radius: 10px;
+        margin-bottom: 6px;
+    }
+    
+    .creator-title {
+        font-size: 1rem;
+        letter-spacing: 0.4px;
+        margin-bottom: 2px;
+    }
+    
+    .creator-name {
+        font-size: 0.9rem;
+        letter-spacing: 0.4px;
+        margin-bottom: 2px;
+    }
+    
+    .creator-slogan {
+        font-size: 0.8rem;
+        letter-spacing: 0.1px;
+    }
+    
+    .container {
+        padding: 10px 6px 6px 6px;
+    }
+    
+    .feature {
+        margin: 0 3px;
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+    
+    .app-description,
+    .app-updates,
+    .testimonials {
+        margin: 14px 3px 0 3px !important;
+        padding: 14px 12px !important;
+    }
+}
+
+/* Магнитный эффект для фото */
+
+
+/* Улучшенные кнопки с градиентными эффектами */
+.telegram {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #5865f2, #4250c7);
+    padding: 12px 20px;
+    border-radius: 12px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(88, 101, 242, 0.3);
+}
+
+.telegram::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.telegram:hover::before {
+    left: 100%;
+}
+
+.telegram:hover {
+    background: linear-gradient(135deg, #4250c7, #5865f2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(88, 101, 242, 0.4);
+}
+
+.rustore-btn {
+    margin-top: 8px;
+    background: linear-gradient(135deg, #0077ff, #005fcc);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 119, 255, 0.3);
+}
+
+.rustore-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.rustore-btn:hover::before {
+    left: 100%;
+}
+
+.rustore-btn:hover {
+    background: linear-gradient(135deg, #005fcc, #0077ff);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 119, 255, 0.4);
+}
+
+/* Улучшенные логотипы */
+.logo {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #fff2, #fff1);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.1);
+}
+
+.logo::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(0, 255, 153, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.logo:hover::before {
+    opacity: 1;
+}
+
+.logo:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 24px rgba(0, 255, 153, 0.2);
+}
+
+/* Улучшенные QR блоки */
+.qr {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #222;
+    font-size: 1.2rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.qr::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(0, 255, 153, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.qr:hover::before {
+    opacity: 1;
+}
+
+.qr:hover {
+    transform: scale(1.05) rotate(2deg);
+    box-shadow: 0 8px 24px rgba(0, 255, 153, 0.2);
+}
+
+/* Улучшенные заголовки */
+.app-title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.app-title:hover {
+    text-shadow: 0 0 20px rgba(0, 255, 153, 0.5);
+    transform: scale(1.02);
+}
+
+/* Улучшенные описания */
+.desc {
+    margin: 32px 0 16px 0;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+    cursor: default;
+}
+
+.desc:hover {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Улучшенные звездочки */
+.star {
+    color: gold;
+    font-size: 1.3rem;
+    animation: starTwinkle 2s infinite alternate;
+    transition: all 0.3s ease;
+}
+
+.star:hover {
+    transform: scale(1.2) rotate(15deg);
+    filter: brightness(1.3);
+}
+
+@keyframes starTwinkle {
+    0% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Улучшенные скроллбары */
+.screenshots::-webkit-scrollbar {
+    height: 10px;
+}
+
+.screenshots::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #5865f2, #00ff99);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(88, 101, 242, 0.3);
+}
+
+.screenshots::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(90deg, #00ff99, #5865f2);
+    box-shadow: 0 4px 12px rgba(0, 255, 153, 0.4);
+}
+
+.screenshots::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+/* Улучшенные фокусные состояния */
+.telegram:focus,
+.rustore-btn:focus,
+.creator-photo:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 255, 153, 0.5);
+}
+
+/* Улучшенные анимации загрузки */
+.loading {
+    animation: pulse 2s infinite;
+    position: relative;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 153, 0.1), transparent);
+    animation: shimmer 2s infinite;
+}
+
+/* Footer - использует единый фон сайта */
+.footer {
+    background: transparent;
+    padding: 32px 16px;
+    margin-top: 48px;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.footer-text {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.footer-link {
+    color: #00ff99;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: rgba(0, 255, 153, 0.1);
+}
+
+.footer-link:hover {
+    background: rgba(0, 255, 153, 0.2);
+    transform: translateY(-2px);
+    text-shadow: 0 0 8px #00ff99;
+}
+
+.footer-copyright {
+    color: #fff7;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Улучшенные медиа-запросы для новых эффектов */
+@media (max-width: 600px) {
+    .telegram:hover,
+    .rustore-btn:hover {
+        transform: translateY(-1px);
+    }
+    
+    .logo:hover {
+        transform: scale(1.05) rotate(3deg);
+    }
+    
+    .qr:hover {
+        transform: scale(1.03) rotate(1deg);
+    }
+    
+    .footer-links {
+        gap: 16px;
+    }
+    
+    .footer-link {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .telegram,
+    .rustore-btn {
+        padding: 10px 16px;
+        font-size: 1rem;
+    }
+    
+    .logo {
+        width: 48px;
+        height: 48px;
+        font-size: 1.8rem;
+    }
+    
+    .qr {
+        width: 100px;
+        height: 100px;
+        font-size: 1rem;
+    }
+}
